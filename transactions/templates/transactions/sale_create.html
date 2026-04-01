@@ -1,0 +1,120 @@
+{% extends 'store/base.html' %}
+{% load static %}
+<!-- Page Static -->
+{% block title %}Create Sale{% endblock title %}
+
+<!-- Specific Page CSS goes here -->
+{% block stylesheets %}
+<!-- Select CSS2 -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ttskch/select2-bootstrap4-theme@1.5.2/dist/select2-bootstrap4.min.css">
+{% endblock stylesheets %}
+
+<!-- Page Heading -->
+<h2>Add Sale</h2>
+
+<!-- Page Content -->
+{% block content %}
+<div class="container py-5">
+    <!-- Go back -->
+    <div class="mb-4">
+        <a href="{% url 'saleslist' %}" class="btn btn-outline-success">
+            <i class="fas fa-arrow-left me-2"></i>
+            Go Back
+        </a>
+    </div>
+
+    <!-- Sale Items and Detail -->
+    <form id="form sale" action="{% url 'sale-create' %}" class="saleForm" method="post">
+        <div class="row">
+            <!-- Left Column -->
+            <div class="col-lg-8 mb-4">
+                <div class="card border-light shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Sale Items</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Search Item -->
+                        <div class="mb-4">
+                            <label for="searchbox_items" class="form-label">Search Item:</label>
+                            <select name="searchbox_items" id="searchbox_items" class="form-select select2" aria-label="Search items"></select>
+                        </div>
+
+                        <!-- Delete all items from sale -->
+                        <button type="button" class="btn btn-danger btn-sm mb-4 deleteAll">
+                            <i class="fas fa-trash-alt me-2"></i> Delete All Items
+                        </button>
+
+                        <!-- Items Table -->
+                        <div class="table-responsive my-3">
+                            <table class="table table-bordered table-striped" id="table_items">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Price</th>
+                                        <th>Quantity</th>
+                                        <th>Total</th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Left Column -->
+
+            <!-- Right Column -->
+            <div class="col-lg-4 mb-4">
+                <div class="card border-light shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Sale Details</h5>
+                    </div>
+                    <div class="card-body">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="customer" class="form-label">Customer</label>
+                            <select name="customer" id="customer" class="form-select" aria-label="Customer" required>
+                                <option value="" selected disable hidden class="">Select the Customer</option>
+                                {% for customer in customers  %}
+                                <option value="{{ customer.value }}" class="">{{ customer.label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="sub_total" class="form-label">Subtotal</label>
+                            <input name="sub_total" type="number" class="form-control" id="sub_total" aria-label="Subtotal" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="sub_total" class="form-label">Subtotal</label>
+                            <input type="number" name="sub_total" class="form-control" id="sub_total" aria-label="Subtotal" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="tax_percentage" class="form-label">Tax Inclusive (%)</label>
+                            <input name="tax_percentage" type="number" class="form-control" id="tax_percentage" aria-label="Tax Inclusive" value="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="tax_amount" class="form-label">Tax Amount</label>
+                            <input type="number" name="tax_amount" class="form-control" id="tax_amount" aria-label="Tax Amount" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="grand_total" class="form-label">Grand Total</label>
+                            <input name="grand_total" type="number" class="form-control" id="grand_total" aria-label="Grand Total" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="amount_paid" class="form-label">Amount Payed</label>
+                            <input name="amount_paid" type="number" class="form-control" id="amount_paid" aria-label="Amount Paid" required>
+                        </div>
+                        <button class="btn btn-success w-100" type="submit">Create Sale</button>
+                    </div>
+                </div>
+            </div>
+            <!-- End Right Column -->
+        </div>
+    </form>
+</div>
+{% endblock content %}
+

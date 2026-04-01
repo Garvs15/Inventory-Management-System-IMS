@@ -1,0 +1,17 @@
+{% extends 'store/base.html' %}
+{% block title %}Confirm Delete{% endblock  %}
+{% block content %}
+<div class="container pt-5">
+    <form method="POST" class="">
+        {% csrf_token %}
+        <fieldset class="form-group">
+            <legend class="border-bottom mt-4">Delete Sale</legend>
+            <h5 class="">Are you sure you want to delete staff "{{ object.username }}"</h5>
+        </fieldset>
+        <div class="form-group">
+            <button class="btn btn-outline-danger btn-sm" type="submit">Yes, Delete</button>
+            <a href="{% url 'saleslist' %}" class="btn btn-outline-success btn-sm">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock  %}
