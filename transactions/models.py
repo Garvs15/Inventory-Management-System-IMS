@@ -81,7 +81,7 @@ class SaleDetail(models.Model):
         db_column="sale",
         related_name="saledetail_set"
     )
-    items = models.ForeignKey(
+    item = models.ForeignKey(
         Item,
         on_delete=models.DO_NOTHING,
         db_column="item"

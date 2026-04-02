@@ -113,7 +113,7 @@
         </a>
       </li>
       <!-- PRODUCT SECTION COMMENTED -->
-      {% comment %} <li class="nav-item mb-2 dropdown">
+     <li class="nav-item mb-2 dropdown">
         <a
           href="#"
           class="nav-link text-light {% if request.resolver_match.url_name == 'productslist' %}active{% endif %} dropdown-toggle"
@@ -130,7 +130,7 @@
         >
           <li>
             <a
-              href="{% url 'productsList' %}"
+              href="{% url 'productslist' %}"
               class="dropdown-item text-light {% if request.resolver_match.url_name == 'productslist' %}active{% endif %}"
             ></a
             >All Products
@@ -152,11 +152,8 @@
       </li>
       <li class="nav-item mb-2">
         <a
-          href="{% url 'purchasesList' %}"
-          class="nav-link text-light {% if request.resolver_match.url_name == 'purchaseslist' %}active{% endif %}"
-        >
-          <li class="fa fa-shopping-cart me-2"></li>
-          Purchase Orders
+          href="{% url 'purchaseslist' %}" class="nav-link text-light {% if request.resolver_match.url_name == 'purchaseslist' %}active{% endif %}">
+          <i class="fa fa-shopping-cart me-2"></i> Purchase Orders
         </a>
       </li>
       <li class="nav-item mb-2">
@@ -175,15 +172,15 @@
           <i class="fa-solid fa-receipt me-2"></i> Invoices
         </a>
       </li>
-      <li class="nav-item mb-2">
+      {% comment %} <li class="nav-item mb-2">
         <a
           class="nav-link text-light {% if request.resolver_match.url_name == 'bill_list' %}active{% endif %}"
           href="{% url 'bill_list' %}"
         >
           <i class="fa-solid fa-file-invoice me-2"></i> Bills
         </a>
-      </li>
-      <li class="nav-item mb-2 dropdown">
+      </li> {% endcomment %}
+      {% comment %} <li class="nav-item mb-2 dropdown">
         <a
           href="#"
           class="nav-link text-light {% if request.resolver_match.url_name == 'profile_list' or request.resolver_match.url_name == 'customer_list' or request.resolver_match.url_name == 'vendor-list' %} active{% endif %} dropdown-toggle"
@@ -221,7 +218,7 @@
             >
           </li>
         </ul>
-      </li> {% endcomment %}
+      </li>  {% endcomment %}
     </ul>
   </div>
 

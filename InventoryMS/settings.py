@@ -38,7 +38,8 @@ INSTALLED_APPS = [
 
     'store.apps.StoreConfig',
     'accounts.apps.AccountsConfig',
-    'transactions.apps.TransactionsConfig'
+    'transactions.apps.TransactionsConfig',
+    'invoice.apps.InvoiceConfig'
 ]
 
 MIDDLEWARE = [
