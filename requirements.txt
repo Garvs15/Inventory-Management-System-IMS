@@ -10,11 +10,13 @@ django-imagekit==6.1.0
 django-phonenumber-field==7.3.0
 django-redis==6.0.0
 django-tables2==2.8.0
+dotenv==0.9.9
 et_xmlfile==2.0.0
 openpyxl==3.1.5
 phonenumbers==9.0.26
 pilkit==3.0
 pillow==12.1.1
+python-dotenv==1.2.2
 redis==7.4.0
 sqlparse==0.5.5
 tablib==3.9.0
