@@ -13,3 +13,11 @@ db.sqlite3
 
 # Env
 .env
+
+# Docker
+*.env
+docker-compose.override.yml
+
+# IDEs
+.vscode/
+.idea/

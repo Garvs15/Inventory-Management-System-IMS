@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    container_name: ims_web
+    command: python manage.py runserver 0.0.0.0:8001
+    volumes:
+      - .:/sales-and-inventory-management  # Mount project folder so db.sqlite3 persists
+    ports:
+      - "8001:8001"
