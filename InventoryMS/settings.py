@@ -14,7 +14,11 @@ SECRET_KEY = 'django-insecure-xr=fmz)9395+#5b&(me8!j#9ox7a-bm%5mxn9vi&rd28+zitt2
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "inventory-management-system-ims-ok55.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
 
 
 # Application definition
