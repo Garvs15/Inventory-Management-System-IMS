@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 # LOAD ENV VARIABLES from .env
 load_dotenv() 
 
-REDIS_URL = os.environ.get("REDIS_URL", "redis://127.0.0.1:6379/1")
+REDIS_URL = os.environ.get("REDIS_URL", "redis://default:zLBNeX7DZ2Q5VPVRI5xDQDVIyF99LxWi@redis-18799.c258.us-east-1-4.ec2.cloud.redislabs.com:18799")
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -100,7 +100,7 @@ DATABASES = {
 CACHES = {
     "default": {
         "BACKEND": "django_redis.cache.RedisCache",
-        "LOCATION": REDIS_URL,
+        "LOCATION": REDIS_URL + "/0",
         "OPTIONS": {
             "CLIENT_CLASS": "django_redis.client.DefaultClient",
         }
