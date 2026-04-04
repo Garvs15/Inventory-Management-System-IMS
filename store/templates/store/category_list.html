@@ -1,4 +1,6 @@
-{% extends 'store/base.html' %} {% block content %}
+{% extends 'store/base.html' %} 
+{% block content %}
+
 <!--Header Section-->
 <div class="container my-4">
   <div class="card shadow-sm rounded p-3">
@@ -7,16 +9,14 @@
         <h4 class="display-6 mb-0 text-success">Categories</h4>
       </div>
       <div class="col-md-6 d-flex justify-content-end gap-2">
-        <a
-          href="{% url 'category-create' %}"
-          class="btn btn-success btn-sm rounded-pill shadow-sm"
-        >
+        <a href="{% url 'category-create' %}" class="btn btn-success btn-sm rounded-pill shadow-sm">
           <i class="fa-solid fa-plus"></i> Add Category
         </a>
       </div>
     </div>
   </div>
 </div>
+
 <div class="container px-3">
   <style>
     .table th,
@@ -71,17 +71,17 @@
             <span aria-hidden="true">&laquo;</span>
           </a>
         </li>
-        {% endif %} {% for num in page_obj.paginator.page_range %} {% if
-        page_obj.number == num %}
-        <li class="page-item active">
-          <a href="" class="page-link">{{ num }}</a>
-        </li>
-        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3'
-        %}
+        {% endif %} 
+        {% for num in page_obj.paginator.page_range %} 
+        {% if page_obj.number == num %}
+        <li class="page-item active"><a href="" class="page-link">{{ num }}</a></li>
+        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
         <li class="page-item">
           <a href="?page={{ num }}" class="page-link">{{ num }}</a>
         </li>
-        {% endif %} {% endfor %} {% if page_obj.has_next %}
+        {% endif %} 
+        {% endfor %} 
+        {% if page_obj.has_next %}
         <li class="page-item">
           <a href="?page={{ page_obj.next_page_number }}" class="page-link" aria-label="Next">
             <span aria-hidden="true">&raquo;</span>

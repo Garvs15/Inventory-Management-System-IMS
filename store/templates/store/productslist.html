@@ -68,7 +68,7 @@
           <td>{{ item.expiring_date }}</td>
           <td>{{ item.vendor }}</td>
           <td>
-            <a href="{% url 'products-update' item.slug %}" class="btn btn-outline-info btn-sm">
+            <a href="{% url 'product-update' item.slug %}" class="btn btn-outline-info btn-sm">
               <i class="fa-solid fa-pen"></i> Edit
             </a>
             <a href="{% url 'product-delete' item.slug %}" class="btn btn-outline-danger btn-sm float-end">

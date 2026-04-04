@@ -73,7 +73,7 @@ def dashboard(request):
     total_items = (
         Item.objects.all()
         .aggregate(Sum("quantity"))
-        .get("quantity_sum", 0.00)
+        .get("quantity__sum", 0.00)
     )
     items_count = items.count()
     profiles_count = profiles.count()
@@ -82,8 +82,17 @@ def dashboard(request):
     category_counts = Category.objects.annotate(
         item_count = Count("item")
     ).values("name", "item_count")
-    categories = [cat("name") for cat in category_counts]
-    category_counts = [cat("item_count") for cat in category_counts]
+
+    print("=== CATEGORY RAW QUERY ===")
+    for cat in category_counts:
+       print(cat)
+
+    categories = [cat["name"] for cat in category_counts]
+    category_counts = [cat["item_count"] for cat in category_counts]
+
+    print("=== FINAL CATEGORY DATA ===")
+    print("Categories:", categories)
+    print("Counts:", category_counts)
 
     sale_dates = (
         Sale.objects.values("date_added__date")
@@ -96,7 +105,7 @@ def dashboard(request):
     sale_dates_values = [float(date["total_sales"]) for date in sale_dates]
 
     context = {
-         "items": items,
+        "items": items,
         "profiles": profiles,
         "profiles_count": profiles_count,
         "items_count": items_count,
@@ -290,7 +299,7 @@ class DeliveryCreateView(LoginRequiredMixin, CreateView):
     """
 
     model = Delivery
-    format_class = DeliveryForm
+    form_class = DeliveryForm
     template_name = "store/delivery_form.html"
     success_url = "/deliveries"
 
