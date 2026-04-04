@@ -30,7 +30,7 @@ class Invoice(models.Model):
     contact_number = models.CharField(max_length=13)
     item = models.ForeignKey(Item, on_delete=models.CASCADE)
     price_per_item = models.FloatField(verbose_name='Price Per Item (₹)')
-    quantity = models.CharField(default=0.00)
+    quantity = models.FloatField(default=0.00)
     shipping = models.FloatField(verbose_name='Shipping and Handling')
     total = models.FloatField(
         verbose_name='Total amount (₹)', editable=False

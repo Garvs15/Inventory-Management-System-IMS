@@ -91,7 +91,7 @@ def export_purchases_to_excel(request):
         'Delivery Date', 'Quantity', 'Delivery Status',
         'Price per item (Ksh)', 'Total Value'
     ]
-    workbook.append(columns)
+    worksheet.append(columns)
 
     # Fetch the purchase data
     purchases = Purchase.objects.all()
@@ -99,7 +99,7 @@ def export_purchases_to_excel(request):
     for purchase in purchases:
         # Convert the timezone-aware datetime to naive datetime
         delivery_tzinfo = purchase.order_date.tzinfo
-        order_tzinfo = purchase.order_data.tzinfo
+        order_tzinfo = purchase.order_date.tzinfo
 
         if delivery_tzinfo or order_tzinfo is not None:
             delivery_date = purchase.delivery_date.replace(tzinfo=None)
@@ -109,7 +109,7 @@ def export_purchases_to_excel(request):
             order_date = purchase.order_date
         worksheet.append([
             purchase.id,
-            purchase.item.none,
+            purchase.item.name,
             purchase.description,
             purchase.vendor.name,
             order_date,
